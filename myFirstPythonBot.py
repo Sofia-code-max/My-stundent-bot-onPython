@@ -436,7 +436,7 @@ def send_message(chat_id, text, keyboard=None):
 def start_message(message):
     send_message(
         message.chat.id,
-        "Привет! Я учебный бот. Выбери действие:",
+        "Hi!I am a learning bot.Choose your actions.",
         make_keyboard(),
     )
 
@@ -487,19 +487,19 @@ def text_message(message):
     if mode == "broadcast":
         del AWAITING[user_id]
         if not text_stripped:
-            send_message(chat_id, "Пустой текст отменен.", make_keyboard())
+            send_message(chat_id, "Empty text has been cancelled.", make_keyboard())
             return
 
         sent_count = 0
         for subscriber_chat_id in SUBSCRIBES:
             try:
-                send_message(subscriber_chat_id, "Новость: " + text_stripped)
+                send_message(subscriber_chat_id, "News: " + text_stripped)
                 sent_count += 1
             except Exception as e:
                 print(f"Ошибка для {subscriber_chat_id}: {e}")
             time.sleep(0.05)
 
-        send_message(chat_id, f"Рассылка завершена. Отправлено: {sent_count}", make_keyboard())
+        send_message(chat_id, f"Sending is done. sent: {sent_count}", make_keyboard())
         return
 
     if user_id in GAMES:
